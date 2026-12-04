@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "kind": "web",
+  "name": "oral-history-reading-room",
+  "url": "http://127.0.0.1:8765/",
+  "start": ["python3", "-B", "-m", "oralroom", "serve", "--host", "127.0.0.1", "--port", "8765"],
+  "verify": ["python3", "-B", "scripts/verify.py"],
+  "demo": ["python3", "-B", "scripts/demo.py"]
+}

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>口述史阅览室 · 听读台</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">📻</span>
+      <div>
+        <h1>口述史阅览室 · 听读台</h1>
+        <p class="brand-sub">领取原声 · 保存停点 · 离线续听 · 内容指纹认声</p>
+      </div>
+    </div>
+    <div class="version-box">
+      <div id="version-badge" class="version-badge">版本读取中…</div>
+      <div id="quota-meter" class="quota-meter" title="每卷最多在本机保存 96 KiB 音频">本机音频 0 / 96 KiB</div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card sync-card" aria-label="同步状态">
+      <div class="card-head">
+        <h2>编目与同步</h2>
+        <div class="actions">
+          <button id="claim-btn" class="btn btn-primary" type="button">领取本卷</button>
+          <button id="sync-btn" class="btn btn-accent" type="button">检查并同步</button>
+        </div>
+      </div>
+      <div id="sync-banner" class="sync-banner idle">尚未开始：请先领取本卷，再同步目录。</div>
+      <p class="hint">
+        停点只认音频本身的 SHA-256 内容指纹：段号、时间偏移、字幕相同都不算同一声。
+        下载中断或空间不足时，已领取、已保存的片段与停点保持不变。
+      </p>
+    </section>
+
+    <section class="card" aria-label="片段目录">
+      <div class="card-head"><h2>卷内片段（按编目版本）</h2></div>
+      <div id="segment-sections"></div>
+    </section>
+
+    <section class="card player-card" aria-label="播放器">
+      <div class="card-head"><h2>听读播放器</h2></div>
+      <div class="player-row">
+        <audio id="player" controls preload="auto"></audio>
+        <button id="save-bookmark-btn" class="btn btn-warm" type="button">📍 保存当前位置停点</button>
+      </div>
+      <div class="player-meta">
+        <span id="player-now">尚未播放</span>
+        <span id="player-time" class="mono">0:00.0 / 0:00.0</span>
+      </div>
+    </section>
+
+    <section class="card" aria-label="我的停点">
+      <div class="card-head"><h2>我的停点</h2></div>
+      <div id="bm-list" class="bm-list">
+        <p class="empty">还没有停点。播放片段后，在想听的位置点击“保存当前位置停点”。</p>
+      </div>
+    </section>
+
+    <section class="card" aria-label="本机原声库">
+      <div class="card-head"><h2>本机原声字节库（内容寻址）</h2></div>
+      <div id="audio-library" class="audio-library"></div>
+    </section>
+
+    <footer class="foot">
+      口述史阅览室演示工程 · 服务与核验入口均支持 Python 3.11 · 数据保存在浏览器 IndexedDB，关开浏览器后仍在
+    </footer>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

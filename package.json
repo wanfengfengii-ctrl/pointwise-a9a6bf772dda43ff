@@ -1,0 +1,7 @@
+{
+  "name": "oral-history-reading-room",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "口述史阅览室听读网页与编目服务的 Node 核验脚本以 ESM 运行；服务本体为 Python 3.11 标准库。"
+}
